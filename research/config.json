@@ -1,0 +1,37 @@
+{
+  "specialty": "영상의학과",
+  "preset": "radiology",
+  "research_question": "촬영 방향(AP/PA)별 영상 수와 예측 오류를 비교합니다.",
+  "venues": [
+    "Radiology",
+    "Radiology: Artificial Intelligence",
+    "European Radiology",
+    "Medical Image Analysis"
+  ],
+  "conferences": [
+    "MICCAI",
+    "IPMI",
+    "MIDL"
+  ],
+  "keywords": [
+    "chest radiograph",
+    "radiology",
+    "clinical validation"
+  ],
+  "collect_schedule": "0 0 * * *",
+  "comparison_preset": "view",
+  "fixed_model": {
+    "target": "github-actions-cpu",
+    "name": "demo-cpu-majority-baseline"
+  },
+  "comparison": {
+    "name": "촬영 방향",
+    "column": "view_position",
+    "values": [
+      "AP",
+      "PA"
+    ]
+  },
+  "query_name": "demo_cohort_by_view",
+  "record_unit": "흉부 X선 영상 1장"
+}

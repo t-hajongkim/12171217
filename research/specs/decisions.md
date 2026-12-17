@@ -314,3 +314,12 @@
 - 저장소 API(`GET /repos/{owner}/{repo}`)에서 공개 범위와 `has_pages`를 확인합니다. Public 제공 데모에서 `has_pages=false`면 오프라인 경로를 유지하고 Build 마무리에 Settings → Pages → Source: GitHub Actions를 안내합니다. 켜져 있으면 `/pages`에서 `public=true`, `build_type=workflow`를 확인하고 계속합니다. 404만으로 꺼짐을 판단하지 않습니다. 상태 미확인이나 다른 게시 방식이면 설정을 바꾸지 않고 확인을 요청합니다. Public에서는 `main`의 `data/data-source.json`이 `data/demo/data-source.json` 제공본과 일치하고 데이터 선택 PR과 해당 요약표 PR이 모두 반영됐으면 Private 전환 없이 구축을 이어갑니다. 이름이나 `type`만으로 승인하지 않습니다.
 - Public에서는 Issue, PR, Actions 로그와 Artifact가 공개될 수 있습니다. 연구 내용은 공개 논문과 허용된 집계로 제한하고, 개별 영상, 행, 점수와 민감정보는 공개하거나 AI에 보내지 마세요. 기관 자료를 포함한 일반 실데이터, 외부 자료와 출처 미확인 자료는 Public에서 금지합니다. 별도 Private 저장소에서 출처와 사용 승인을 확인하고 Pages를 꺼 두세요.
 - Public 실행은 `main`의 데이터 설명서가 제공본과 정확히 일치하고 데이터 선택 PR과 요약표 PR이 모두 반영되어야 합니다. 사람의 계획 승인과 결과 검토는 그대로 필요합니다.
+
+## D-051 · 영상의학과 촬영 방향 비교와 ZeroR 조립
+- 날짜: 2026-12-17
+- 합의: 영상의학과에서 촬영 방향(AP/PA)별 영상 수와 예측 오류를 비교한다.
+- 비교군: AP 88건과 PA 184건의 흉부 X선 영상이다.
+- 고정 모델: `demo-cpu-majority-baseline`, 실행 환경 `github-actions-cpu`.
+- 수집 주기: 매일 09:00 KST, UTC `0 0 * * *`.
+- 근거: 승인 요약표에서 AP/PA 분포와 영상 기록 단위를 확인했고, 데이터 설명서가 제공 데모와 일치한다.
+- 한계: ZeroR은 영상 판독을 하지 않고 반복 촬영과 촬영 조건 차이의 인과 효과나 일반화 성능을 추정하지 않는다.
